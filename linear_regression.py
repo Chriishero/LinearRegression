@@ -77,6 +77,7 @@ class LinearRegression:
 					hypothesis = self._hypothesis(X)
 					gradient = self._compute_gradient(X, y, hypothesis)
 					self.__theta -= self.__learning_rate * gradient
+					hypothesis = self._hypothesis(X)
 					self.__cost_history.append(self._loss_function(hypothesis, y))
 
 					if self.__verbosity == 2:
@@ -98,7 +99,7 @@ class LinearRegression:
 				print(f"An error occured: {e}")
 
 		else:
-			print(f"Unexpected 'self.__method' value: {self.__method}")
+			raise ValueError(f"Unexpected 'self.__method' value: {self.__method}")
 
 	@classmethod
 	def create_model(cls, n_iteration: int = 100, learning_rate: float = 0.1,
