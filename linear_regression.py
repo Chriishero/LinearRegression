@@ -5,7 +5,7 @@ from typing import Dict, Self
 
 class LinearRegression:
 	def __init__(self, n_iteration: int = 100, learning_rate: float = 0.1,
-			  method: str = "gradient_descent", verbosity: str = 1) -> None:
+			  method: str = "gradient_descent", verbosity: int = 1) -> None:
 		self.__n_iteration = n_iteration
 		self.__learning_rate = learning_rate
 		self.__method = method
@@ -93,7 +93,7 @@ class LinearRegression:
 				self.__cost_history.append(self._loss_function(self._hypothesis(X), y))
 
 				if self.__verbosity == 2:
-						print(f"Normal Equation, Loss : {self.cost_history[i]}")
+						print(f"Normal Equation, Loss : {self.cost_history[0]}")
 			except Exception as e:
 				print(f"An error occured: {e}")
 
@@ -102,7 +102,7 @@ class LinearRegression:
 
 	@classmethod
 	def create_model(cls, n_iteration: int = 100, learning_rate: float = 0.1,
-			  method: str = "gradient_descent", verbosity: str = 1) -> Self:
+			  method: str = "gradient_descent", verbosity: int = 1) -> Self:
 		if n_iteration < 0:
 			raise ValueError("Hyperparameter 'n_iteration' cannot be inferior to 0")
 
