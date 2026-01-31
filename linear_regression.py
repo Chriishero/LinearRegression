@@ -93,7 +93,7 @@ class LinearRegression:
 				self.__cost_history.append(self._loss_function(self._hypothesis(X), y))
 
 				if self.__verbosity == 2:
-						print(f"Normal Equation, - Loss : {self.cost_history[i]}")
+						print(f"Normal Equation, Loss : {self.cost_history[i]}")
 			except Exception as e:
 				print(f"An error occured: {e}")
 
