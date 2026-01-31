@@ -4,7 +4,7 @@ Simple implementation of a linear regression in python, without any external lib
 ## Description
 This project implements a basic linear regression model using gradient descent or normal equation. The only hyperparameter included are : n_iteration, learning_rate, method, verbosity.
 
-# Usage
+## Usage
 ```bash
 from LinearRegression.linear_regression import LinearRegression
 
